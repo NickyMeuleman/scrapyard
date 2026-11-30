@@ -6,7 +6,8 @@ use std::fmt::Display;
 
 #[derive(Debug, Clone)]
 pub struct Data {
-    _shapes: Vec<Vec<Vec<bool>>>,
+    #[allow(dead_code)]
+    shapes: Vec<Vec<Vec<bool>>>,
     regions: Vec<Region>,
 }
 
