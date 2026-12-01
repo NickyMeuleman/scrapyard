@@ -8,7 +8,7 @@ use std::{
 };
 
 pub const DAYS: u8 = 25;
-pub const LAST_YEAR: u16 = 2024;
+pub const LAST_YEAR: u16 = 2026;
 
 // https://rustwasm.github.io/wasm-bindgen/api/wasm_bindgen/struct.JsError.html
 #[derive(Debug, Clone)]
@@ -61,7 +61,7 @@ pub struct Day {
 
 impl Day {
     pub fn try_new(value: u8) -> AoCResult<Self> {
-        if value < 1 || value > 25 {
+        if !(1..=25).contains(&value) {
             return Err(AoCError::new("Invalid day"));
         }
         Ok(Self { value })
@@ -78,7 +78,7 @@ pub struct Year {
 
 impl Year {
     pub fn try_new(value: u16) -> AoCResult<Self> {
-        if value < 2015 || value > LAST_YEAR {
+        if !(2015..=LAST_YEAR).contains(&value) {
             return Err(AoCError::new("Invalid year"));
         }
         Ok(Self { value })
@@ -195,7 +195,7 @@ pub fn print_part(
     println!("{:=<20}", "=");
     let input = get_input(year, day).unwrap();
     let now = Instant::now();
-    let result = part_solver(day, &part, &input);
+    let result = part_solver(day, part, &input);
     let elapsed = now.elapsed();
     println!("Runtime:");
     println!("{:?}", elapsed);

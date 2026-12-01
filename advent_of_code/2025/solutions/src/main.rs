@@ -1,7 +1,7 @@
 use std::env;
 
-use aoc2025::{print_part, Part, DAYS};
 use aoc_core::Day;
+use aoc2025::{DAYS, Part, print_part};
 
 fn main() {
     let mut args = env::args();

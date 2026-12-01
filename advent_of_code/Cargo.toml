@@ -1,12 +1,12 @@
 [workspace]
 resolver = "2"
-members = [ "*/solutions", "*/wasm" ]
-default-members = ["2024/solutions"]
+members = ["*/solutions", "*/wasm"]
+default-members = ["2026/solutions"]
 
 [workspace.package]
 authors = ["Nicky Meuleman <nicky.dev@outlook.com>"]
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 license = "MIT"
 repository = "https://github.com/NickyMeuleman/scrapyard"
 
@@ -28,4 +28,6 @@ panic = 'abort'
 # More code generation units allows more of a crate to be processed in parallel possibly reducing compile time, but may produce slower code.
 codegen-units = 1
 # strip either symbols or debuginfo from a binary.
-strip = true
+# strip = true
+# wasm-opt freaks when true
+strip = false
