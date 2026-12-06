@@ -6,6 +6,7 @@ pub mod day_02;
 pub mod day_03;
 pub mod day_04;
 pub mod day_05;
+pub mod day_06;
 
 pub fn get_input(day: &Day) -> AoCResult<String> {
     let year = Year::try_new(2026)?;
@@ -24,6 +25,7 @@ pub fn solve_part(day: &Day, part: &Part, input: &str) -> AoCResult<Answer> {
         3 => part_helper::<day_03::Data>(part, input),
         4 => part_helper::<day_04::Data>(part, input),
         5 => part_helper::<day_05::Data>(part, input),
+        6 => part_helper::<day_06::Data>(part, input),
         n => Err(AoCError::new(format!(
             "Trying to solve an invalid day, found day: {n}"
         ))),
