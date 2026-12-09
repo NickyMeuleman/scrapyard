@@ -7,14 +7,15 @@ use std::fmt::Display;
 #[derive(Debug, Clone)]
 pub struct Data<'a> {
     seed: &'a [u8],
-    start: usize,
-    length: usize,
+    start: u64,
+    length: u64,
 }
 
-fn byte_at(seed: &[u8], mut idx: usize) -> u8 {
-    while idx >= seed.len() {
+fn byte_at(seed: &[u8], mut idx: u64) -> u8 {
+    let seed_len = seed.len() as u64;
+    while idx >= seed_len {
         // How many characters past the original seed are we?
-        let mut offset = idx - seed.len();
+        let mut offset = idx - seed_len;
         // Skip past the blocks added by steps 1, 2, 3, ...
         let step = (8 * offset + 1).isqrt().div_ceil(2);
         offset -= step * (step - 1) / 2;
@@ -22,7 +23,7 @@ fn byte_at(seed: &[u8], mut idx: usize) -> u8 {
         // seed[step - 1 ..= 2 * step - 2]
         idx = (2 * step - 2) - offset;
     }
-    seed[idx]
+    seed[idx as usize]
 }
 
 impl<'a> AoCData<'a> for Data<'a> {
